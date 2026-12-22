@@ -43,7 +43,7 @@ window.STORE_CONFIG = {
 
   // --- внешний вид ---
   colors: { ink: '#141210', muted: '#77706a', line: '#e6e1dc', sand: '#efe6dc', accent: '#4a3426', sale: '#9b2a1f' },
-  fonts: { display: 'Jost', text: 'Jost' },   // любые шрифты Google Fonts
+  fonts: { display: 'Cormorant Garamond', text: 'Manrope' },   // любые шрифты Google Fonts
 
   // --- тексты и блоки (пустой блок не показывается) ---
   hero: {
