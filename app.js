@@ -151,7 +151,7 @@ function renderCats() {
   if (!list.some(c => c[0] === S.cat)) S.cat = 'all';
   $('cats').innerHTML = list.map(([k, l]) => `<button class="${k === S.cat ? 'on' : ''}${k === 'sale' ? ' s' : ''}" data-cat="${esc(k)}">${esc(l)}</button>`).join('');
   $('mlist').innerHTML = list.map(([k, l]) => `<button class="${k === 'sale' ? 's' : ''}" data-cat="${esc(k)}">${esc(k === 'all' ? 'Весь каталог' : l)}</button>`).join('') +
-    (!$('looks').hidden ? '<a href="#looks" data-close>Готовые луки</a>' : '') + '<a href="#visit" data-close>Контакты</a>';
+    (!$('looks').hidden ? '<a href="#looks" data-close>Образы</a>' : '') + '<a href="#visit" data-close>Контакты</a>';
   const sel = $('coll');
   if (D.collections.length > 1) {
     if (S.coll !== 'all' && !D.collections.some(c => c.key === S.coll)) S.coll = 'all';
@@ -214,6 +214,7 @@ function renderStatic() {
   $('hero').innerHTML = hi.map(f => `<figure>${img(pic(f), '', true)}</figure>`).join('') +
     `<div class="hcap">${h.kicker ? `<span class="u">${esc(h.kicker)}</span>` : ''}<h1>${br(h.title || C.name)}</h1><button class="u lk" id="herocta">${esc(h.cta || 'Смотреть каталог')}</button></div>`;
   if (hi.length < 2) $('hero').style.gridTemplateColumns = 'minmax(0,1fr)';
+  $('hero').classList.toggle('txt', !hi.length);
 
   const q = C.quote;
   $('quote').hidden = !q;
@@ -237,7 +238,7 @@ function renderStatic() {
   if (!v.image) $('visit').style.gridTemplateColumns = 'minmax(0,1fr)';
 
   const f = C.footer || {};
-  $('foot').innerHTML = `<div class="pad cols u"><nav><a href="#catalog">Каталог</a><a href="#looks" id="flooks">Луки</a><a href="#visit">Контакты</a></nav>${f.note ? `<span>${esc(f.note)}</span>` : ''}</div>
+  $('foot').innerHTML = `<div class="pad cols u"><nav><a href="#catalog">Каталог</a><a href="#looks" id="flooks">Образы</a><a href="#visit">Контакты</a></nav>${f.note ? `<span>${esc(f.note)}</span>` : ''}</div>
    <div class="pad fl" aria-hidden="true">${esc(C.name || '')}</div><div class="pad"><small>${esc(f.copyright || '© ' + new Date().getFullYear() + ' ' + (C.name || ''))}</small></div>`;
   $('mfoot').innerHTML = `${C.address ? `<span>${esc(C.address)}</span>` : ''}${C.hours ? `<span style="color:var(--mut)">${esc(C.hours)}</span>` : ''}`;
 }
@@ -257,7 +258,7 @@ function renderDynamic() {
   $('looks').hidden = !looks.length;
   $('flooks') && ($('flooks').hidden = !looks.length);
   if (looks.length) {
-    $('looks').innerHTML = `<div class="sec-h"><h2>${esc(lk.title || 'Готовые луки')}</h2>${lk.subtitle ? `<span class="u" style="color:var(--mut)">${esc(lk.subtitle)}</span>` : ''}</div>
+    $('looks').innerHTML = `<div class="sec-h"><h2>${esc(lk.title || 'Готовые образы')}</h2>${lk.subtitle ? `<span class="u" style="color:var(--mut)">${esc(lk.subtitle)}</span>` : ''}</div>
     <div class="looks">${looks.map(({ l, it }) => `<article class="look rv" data-open="${esc(it[0].sku)}">${img(pic(l.image) || it[0].photos[0], 'Образ ' + l.title)}<div class="lt"><span class="u">${it.length} ${plural(it.length, 'вещь', 'вещи', 'вещей')} · ${fmt(it.reduce((a, p) => a + p.price, 0))}</span><h3>${esc(l.title)}</h3>
      <span style="font-size:14px;opacity:.9;display:flex;flex-wrap:wrap;gap:2px 10px">${it.map(p => `<button data-open="${esc(p.sku)}" style="border-bottom:1px solid rgba(255,255,255,.5);text-align:left">${esc(p.title)}</button>`).join('')}</span></div></article>`).join('')}</div>`;
   }
@@ -367,9 +368,9 @@ function renderCheckout() {
     const o = CO.done, wa = waLink(o.text);
     B.innerHTML = `<div class="coh"><span class="t">Заказ принят</span><span class="logo">${esc(C.name)}</span></div>
     <div class="done"><span class="u no">Заказ № ${esc(o.no)}</span><h2>Спасибо, ${esc(o.name)}!</h2>
-    <p>${wa ? 'Мы открыли WhatsApp с текстом заказа — нажмите «Отправить». ' : ''}Менеджер проверит наличие и ${esc(C.replyTime || 'скоро')} пришлёт подтверждение и ссылку на оплату в WhatsApp на номер <b style="color:var(--ink);font-weight:400;white-space:nowrap">${esc(o.phone)}</b>.</p>
-    <div class="sum" style="max-width:420px;width:100%">${o.sum}</div>
-    ${wa ? `<a class="btn f" href="${wa}" target="_blank" rel="noopener">Открыть WhatsApp</a>` : ''}
+    <p>${wa ? 'Последний шаг: отправьте заказ менеджеру в WhatsApp. Текст уже готов, останется нажать «Отправить». ' : ''}Менеджер проверит наличие и ${esc(C.replyTime || 'скоро')} пришлёт подтверждение и ссылку на оплату на номер <b style="color:var(--ink);font-weight:400;white-space:nowrap">${esc(o.phone)}</b>.</p>
+    ${wa ? `<a class="btn f wa" href="${wa}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Отправить заказ в WhatsApp</a>
+    <pre aria-label="Текст заказа">${esc(o.text)}</pre>` : `<div class="sum" style="max-width:420px;width:100%">${o.sum}</div>`}
     <button class="btn${wa ? '' : ' f'}" data-co-close>Вернуться в магазин</button></div>`;
     return;
   }
@@ -408,10 +409,10 @@ function sendOrder() {
   if (Object.keys(E).length) { renderCheckout(); const k = Object.keys(E)[0]; const el = $({ name: 'coname', phone: 'cophone', addr: 'coaddr', agree: 'coagree' }[k]); el && el.focus(); return; }
   const no = (C.orderPrefix || 'ORD') + '-' + String(Date.now()).slice(-6), phone = fmtPhone(CO.phone), t = total(), f = delFee(), dl = delOpt();
   const items = S.cart.map(c => { const p = bySku(c.sku); return { sku: p.sku, title: p.title, color: p.color, size: c.s, qty: c.q, price: p.price }; });
-  const text = `Здравствуйте! Заказ ${no} с сайта ${C.name || ''}\n\n` +
-    items.map((x, i) => `${i + 1}) ${x.title} — ${x.color}, ${sizeLabel(x.size)}, ${x.qty} шт. × ${fmt(x.price)} (арт. ${x.sku})`).join('\n') +
-    `\n\n${dl.label}${dl.address ? ': ' + CO.addr.trim() : ''}\nТовары: ${fmt(t)}${f ? `\nДоставка: ${fmt(f)}` : ''}\nИтого: ${fmt(t + f)}\n\nИмя: ${CO.name.trim()}\nТелефон: ${phone}` +
-    (CO.note.trim() ? `\nКомментарий: ${CO.note.trim()}` : '');
+  const text = `Здравствуйте! Хочу оформить заказ на сайте ${C.name || ''}.\n\nЗаказ № ${no}\nИмя: ${CO.name.trim()}\nТелефон: ${phone}\n\n` +
+    items.map((x, i) => `${i + 1}) ${x.title}\n   Цвет: ${x.color} · ${sizeLabel(x.size)} · ${x.qty} шт. × ${fmt(x.price)}\n   Артикул: ${x.sku}`).join('\n') +
+    `\n\nПолучение: ${dl.label}${dl.address ? ', ' + CO.addr.trim() : ''}\nТовары: ${fmt(t)}\nДоставка: ${f ? fmt(f) : 'бесплатно'}\nИтого к оплате: ${fmt(t + f)}` +
+    (CO.note.trim() ? `\n\nКомментарий: ${CO.note.trim()}` : '');
   const order = { no, created: new Date().toISOString(), name: CO.name.trim(), phone: '+7' + d, delivery: dl.label, address: dl.address ? CO.addr.trim() : '', note: CO.note.trim(), items, goods: t, deliveryFee: f, total: t + f };
   // Записываем заказ в таблицу (лист «Заказы») — без ожидания ответа.
   if (C.sheetApiUrl && C.saveOrdersToSheet !== false) {
@@ -474,7 +475,7 @@ $('q').addEventListener('blur', () => { if (mob() && !$('q').value) document.que
 $('sort').onchange = e => { S.sort = e.target.value; renderGrid(); snap(); };
 $('coll').onchange = e => { S.coll = e.target.value; renderGrid(); snap(); };
 const hero = $('hero');
-function hdr() { $('hdr').classList.toggle('top', scrollY < hero.offsetHeight - 80 && !document.body.classList.contains('lock')); }
+function hdr() { $('hdr').classList.toggle('top', !hero.classList.contains('txt') && scrollY < hero.offsetHeight - 80 && !document.body.classList.contains('lock')); }
 addEventListener('scroll', hdr, { passive: true });
 let wm = mob(); addEventListener('resize', () => { if (mob() !== wm) { wm = mob(); renderDens(); } });
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('on'); io.unobserve(x.target); } }), { threshold: 0.1 }) : null;

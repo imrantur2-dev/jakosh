@@ -26,7 +26,7 @@ window.STORE_CONFIG = {
   categoryOrder: ['Верхняя одежда', 'Пиджаки', 'Трикотаж', 'Водолазки и футболки', 'Блузки', 'Брюки и юбки'],
 
   // --- связь и заказ ---
-  whatsapp: '',                 // номер менеджера только цифрами: 77011234567
+  whatsapp: '77474895895',      // ПРИМЕР: номер для теста; заменить на номер менеджера (только цифры)
   instagram: 'jakosh_collection',
   orderPrefix: 'JC',
   replyTime: 'в течение 15 минут в рабочее время',
@@ -43,11 +43,11 @@ window.STORE_CONFIG = {
 
   // --- внешний вид ---
   colors: { ink: '#141210', muted: '#77706a', line: '#e6e1dc', sand: '#efe6dc', accent: '#4a3426', sale: '#9b2a1f' },
-  fonts: { display: 'Prata', text: 'Inter Tight' },   // любые шрифты Google Fonts
+  fonts: { display: 'Jost', text: 'Jost' },   // любые шрифты Google Fonts
 
   // --- тексты и блоки (пустой блок не показывается) ---
   hero: {
-    images: ['jc13.jpg', 'jc01.jpg'],
+    images: [],
     kicker: 'Jakosh Collection · Актобе',
     title: 'Новая зимняя\nпремиум-коллекция',
     cta: 'Смотреть коллекцию'
@@ -62,7 +62,7 @@ window.STORE_CONFIG = {
     text: 'Яркие цвета — лучший способ добавить настроения в обычный день', link: 'Весь трикотаж', category: 'Трикотаж'
   },
   looks: {
-    title: 'Готовые луки', subtitle: 'Нажмите на образ, чтобы выбрать размеры',
+    title: 'Готовые образы', subtitle: 'Нажмите на образ, чтобы выбрать размеры',
     items: [
       { title: 'Твид и чёрный', image: 'jc04.jpg', skus: ['JC-002', 'JC-015'] },
       { title: 'Бархат и деним', image: 'jc03.jpg', skus: ['JC-003', 'JC-014'] },
@@ -77,6 +77,6 @@ window.STORE_CONFIG = {
   sale: { kicker: 'Sale', text: 'В распродаже — вещи прошлых коллекций, количество ограничено.' }, // товар берётся сам: самая большая скидка
   reviews: null, // настоящие отзывы магазина — добавить после согласования
   visit: { image: 'jc15.jpg', kicker: 'Бутик в Актобе', title: 'Ждём вас\nна примерку' },
-  footer: { note: 'Подробности и размеры — в Direct', copyright: '© 2026 Jakosh Collection · демо-версия сайта' },
+  footer: { copyright: '© 2026 Jakosh Collection · демо-версия сайта' },
   consent: 'Согласен(на) на обработку имени, телефона и адреса (если нужна доставка) для оформления заказа и связи со мной по нему.'
 };
