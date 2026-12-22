@@ -7,14 +7,14 @@
 <meta name="claude:search" content="Шаблон интернет-витрины магазина одежды для Казахстана на примере Jakosh Collection: каталог и остатки подтягиваются из Google Таблицы, которую ведёт менеджер. Редакционный стиль модного бренда, полноэкранные фото, фильтры по категориям и коллекциям, поиск, карточка товара с выбором цвета и размера, остатки по размерам, скидки, корзина и оформление заказа с отправкой в WhatsApp. Цены в тенге.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script src="store.config.js?v=6"></script>
-<script>(function(){var f=(window.STORE_CONFIG||{}).fonts||{},n=[f.display||'Cormorant Garamond',f.text||'Manrope'],l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+n.map(function(x,i){return 'family='+encodeURIComponent(x)+':wght@300;400;500'}).join('&')+'&display=swap';document.head.appendChild(l)})()</script>
+<script src="store.config.js?v=7"></script>
+<script>(function(){var f=(window.STORE_CONFIG||{}).fonts||{},n=[f.display||'Noto Serif Display',f.text||'Onest'],l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+n.map(function(x,i){return 'family='+encodeURIComponent(x)+':wght@300;400;500'}).join('&')+'&display=swap';document.head.appendChild(l)})()</script>
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#141210;--mut:#77706a;--line:#e6e1dc;--sand:#efe6dc;--choc:#4a3426;--sale:#9b2a1f;--fd:"Cormorant Garamond",Georgia,serif;--ft:Manrope,system-ui,sans-serif}
+:root{color-scheme:light;--bg:#fff;--ink:#141210;--mut:#77706a;--line:#e6e1dc;--sand:#efe6dc;--choc:#4a3426;--sale:#9b2a1f;--fd:"Noto Serif Display",Georgia,serif;--ft:Onest,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--ft);overflow-x:clip}
-h1,h2,h3,h4,.logo,blockquote{font-weight:500}
+h1,h2,h3,h4,.logo,blockquote{font-weight:400}
 body.lock{overflow:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
@@ -59,7 +59,7 @@ header.top{background:transparent;color:#fff}
 .hero.txt{height:auto;min-height:0;background:var(--sand);color:var(--ink);padding:clamp(130px,13vw,170px) 0 clamp(48px,7vw,96px)}
 .hero.txt::after{display:none}
 .hero.txt .hcap{position:static}
-.hero.txt .hcap h1{font-weight:400;letter-spacing:-.02em}
+.hero.txt .hcap h1{font-weight:400;letter-spacing:-.02em;font-size:clamp(32px,6.5vw,96px);line-height:1.08}
 
 /* category strip */
 .catrow{display:flex;gap:clamp(20px,3vw,40px);overflow-x:auto;scrollbar-width:none;padding-block:22px;border-bottom:1px solid var(--line)}
@@ -362,8 +362,8 @@ footer small{display:block;padding-block:22px;color:#8f877f;font-size:13px}
 <div class="modal co" id="co" role="dialog" aria-modal="true" aria-label="Оформление заказа"><div class="cw" id="cobox"></div></div>
 <div class="toast u" id="toast" role="status"></div>
 
-<script src="demo-catalog.js?v=6"></script>
-<script src="catalog.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="demo-catalog.js?v=7"></script>
+<script src="catalog.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
